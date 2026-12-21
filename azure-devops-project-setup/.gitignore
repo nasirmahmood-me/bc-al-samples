@@ -1,0 +1,18 @@
+# Downloaded symbols. The pipeline fetches these fresh, so don't commit them.
+.alpackages/
+.alcache/
+.snapshots/
+
+# Test runner state and built packages
+.altestrunner/
+*.app
+
+# Local launch settings can hold server URLs and credentials. Check before the first push.
+.vscode/launch.json
+
+# Rapid application development state
+rad.json
+
+# Pipeline output
+out/
+errorlogs/

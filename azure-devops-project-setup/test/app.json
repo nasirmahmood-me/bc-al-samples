@@ -1,0 +1,29 @@
+{
+  "id": "b7e4d9a1-2c6f-4e58-a3b0-9d8c7f6e5a42",
+  "name": "NM DevOps Sample Test",
+  "publisher": "Nasir Mahmood",
+  "version": "1.0.0.0",
+  "brief": "Test app for NM DevOps Sample.",
+  "description": "Kept separate from the main app so test code never ships with the extension.",
+  "platform": "1.0.0.0",
+  "application": "25.0.0.0",
+  "idRanges": [
+    {
+      "from": 50150,
+      "to": 50199
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "6f1c2a54-8d3e-4b7a-9c21-5e0f8a7b3d10",
+      "name": "NM DevOps Sample",
+      "publisher": "Nasir Mahmood",
+      "version": "1.0.0.0"
+    }
+  ],
+  "features": [
+    "NoImplicitWith"
+  ],
+  "runtime": "14.0",
+  "target": "Cloud"
+}

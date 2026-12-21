@@ -1,0 +1,60 @@
+# CI build for a Business Central AL repo laid out as app/ and test/.
+# Compiles both projects in dependency order with ALTool and runs CodeCop and PTECop.
+# Compiling doesn't need a Business Central server, so a Microsoft-hosted agent is enough.
+# Running the tests is a separate step that needs a container or sandbox.
+
+trigger:
+  branches:
+    include:
+      - main
+
+pr:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: windows-latest
+
+variables:
+  symbolsPath: $(Build.SourcesDirectory)/.alpackages
+  outputPath: $(Build.ArtifactStagingDirectory)/apps
+
+steps:
+  - task: UseDotNet@2
+    displayName: Install .NET 8 SDK
+    inputs:
+      packageType: sdk
+      version: 8.x
+
+  - script: dotnet tool install --tool-path "$(Agent.ToolsDirectory)/altool" Microsoft.Dynamics.BusinessCentral.Development.Tools
+    displayName: Install ALTool
+
+  - powershell: |
+      $al = "$(Agent.ToolsDirectory)/altool/al"
+      & $al workspace create "$(Build.SourcesDirectory)/build.code-workspace" "$(Build.SourcesDirectory)/app" "$(Build.SourcesDirectory)/test"
+      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    displayName: Create workspace file
+
+  # Symbols have to be in $(symbolsPath) before compiling. Restore them here from wherever
+  # your team keeps them: a pipeline artifact, an Azure Artifacts feed, or a symbols download step.
+  # The stable ALTool on NuGet (18.x) has no download symbols command, so this step is left for you to fill in.
+  - powershell: |
+      if (-not (Test-Path "$(symbolsPath)")) {
+        Write-Error "No symbols found in $(symbolsPath). Add a step that restores the .app symbol packages."
+        exit 1
+      }
+    displayName: Check symbols are available
+
+  - powershell: |
+      $al = "$(Agent.ToolsDirectory)/altool/al"
+      & $al workspace compile "$(Build.SourcesDirectory)/build.code-workspace" --packagecachepath "$(symbolsPath)" --outfolder "$(outputPath)" --analyzers CodeCop,PTECop --errorlogdirectory "$(Build.ArtifactStagingDirectory)/errorlogs"
+      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    displayName: Compile app and test projects
+
+  - task: PublishBuildArtifacts@1
+    displayName: Publish .app files
+    condition: succeeded()
+    inputs:
+      pathToPublish: $(outputPath)
+      artifactName: apps

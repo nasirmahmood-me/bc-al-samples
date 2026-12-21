@@ -1,0 +1,21 @@
+{
+  "id": "6f1c2a54-8d3e-4b7a-9c21-5e0f8a7b3d10",
+  "name": "NM DevOps Sample",
+  "publisher": "Nasir Mahmood",
+  "version": "1.0.0.0",
+  "brief": "Small extension used by the Azure DevOps project setup sample.",
+  "description": "A minimal per-tenant extension with one table extension, so the CI pipeline has something to build.",
+  "platform": "1.0.0.0",
+  "application": "25.0.0.0",
+  "idRanges": [
+    {
+      "from": 50100,
+      "to": 50149
+    }
+  ],
+  "features": [
+    "NoImplicitWith"
+  ],
+  "runtime": "14.0",
+  "target": "Cloud"
+}
