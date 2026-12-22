@@ -7,3 +7,4 @@ These are stripped-down starting points meant to show the pattern cleanly withou
 ## Included so far
 - [`custom-api-pages/`](./custom-api-pages/) — Custom API page setup with `ODataKeyFields`, `DelayedInsert`, and `EntityName`/`EntitySetName` ([blog post](https://nasirmahmood.me/custom-api-pages-business-central-al-gotchas/))
 - [`azure-devops-project-setup/`](./azure-devops-project-setup/) — Repository layout for an AL project in Azure DevOps: separate app and test projects, a `.gitignore` for symbols and `.app` files, and a CI pipeline that compiles with ALTool ([blog post](https://nasirmahmood.me/business-central-al-azure-devops-setup/))
+- [`copilot-item-description/`](./copilot-item-description/) — Copilot capability registration (billing type, install and upgrade codeunits), Azure OpenAI call with `IsolatedStorage` and `SecretText`, and a `PromptDialog` review page ([blog post](https://nasirmahmood.me/build-copilot-capability-al-business-central/))
